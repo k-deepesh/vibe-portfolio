@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepesh | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/h8k-design@latest/dist/index.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/h8k-components/dist/h8k-components/h8k-components.esm.js" type="module"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/h8k-components/dist/h8k-components/h8k-components.js"></script>
+</head>
+
+<body>
+  <h8k-navbar fixed header="Deepesh Kumar | AI (Vibe Coding) Portfolio"></h8k-navbar>
+
+  <!-- === Hero Section === -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="highlight">Deepesh Kumar</span></h1>
+      <p>Back-End Developer | Java | Python | SQL | REST APIs | AI (Vibe Coding)</p>
+      <a href="#projects" class="btn">Explore Projects</a>
+    </div>
+  </section>
+
+  <!-- === AI Projects Section === -->
+  <section id="projects" class="ai-section">
+    <h2>AI (Vibe Coding) Experiments</h2>
+    <p class="section-subtitle">Exploring AI-assisted development for automation and innovation</p>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <h3 class="ai-title">🏏 Digital Scoreboard for Cricket (Major Project)</h3>
+        <p class="ai-desc">An automated live scoreboard powered by AI-based data parsing and backend logic for real-time updates.</p>
+      </div>
+
+      <div class="ai-card">
+        <h3 class="ai-title">🏧 ATM Machine Simulation</h3>
+        <p class="ai-desc">Simulated ATM operations using Java and Python with AI-enhanced transaction validation.</p>
+      </div>
+
+      <div class="ai-card">
+        <h3 class="ai-title">⚡ Portfolio using Vibe Coding</h3>
+        <p class="ai-desc">Developed a fully AI-integrated personal portfolio using Vibe Coding to optimize design and flow.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Contact Form === -->
+  <section class="form-section">
+    <h2>Contact Me</h2>
+    <form id="contactForm" class="form-container">
+      <input type="text" id="name" name="name" placeholder="Your Name" required />
+      <input type="email" id="email" name="email" placeholder="Your Email" required />
+      <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <p id="response"></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Deepesh Kumar | AI (Vibe Coding) Portfolio</p>
+  </footer>
+
+  <script>
+    // Contact Form Submission
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: e.target.name.value,
+        email: e.target.email.value,
+        message: e.target.message.value,
+      };
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+      document.getElementById("response").innerText = result.message;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
